@@ -1,0 +1,21 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+nav a {
+    margin-right: 10px;
+}
+.products {
+    display: flex;
+    flex-wrap: wrap;
+}
+.product {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin: 10px;
+    width: 150px;
+}
+.success { color: green; }
+.danger { color: red; }
+.info { color: blue; }
+.warning { color: orange; }

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Shopping Cart</h2>
+
+{% if cart_items %}
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Action</th>
+    </tr>
+    {% for item in cart_items %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>${{ item.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>${{ item.subtotal }}</td>
+        <td><a href="{{ url_for('remove_from_cart', product_id=item.id) }}">Remove</a></td>
+    </tr>
+    {% endfor %}
+</table>
+<h3>Total: ${{ total }}</h3>
+<a href="{{ url_for('checkout') }}">Proceed to Checkout</a>
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}
